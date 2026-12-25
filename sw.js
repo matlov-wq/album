@@ -2,7 +2,7 @@
 // Code and settings: straight to the network, falling back to the cache when there is none, so a new version
 // and a changed Firebase setting always arrive. Pictures and the encrypted data never change once written,
 // so those are served from the cache first and the album stays fast.
-const V = 'album-202612250105';
+const V = 'album-202612250115';
 const SHELL = ['./','index.html','app.js','lock.js','config.js','fflate.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 const FRESH = /\/(index\.html|app\.js|lock\.js|config\.js|manifest\.webmanifest)$|\/$/;
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
