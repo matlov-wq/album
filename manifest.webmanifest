@@ -1,0 +1,30 @@
+{
+ "name": "Our Family Album",
+ "short_name": "Family Album",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#E9D8B2",
+ "theme_color": "#7A2F1C",
+ "description": "A private family album.",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
