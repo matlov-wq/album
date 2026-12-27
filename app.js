@@ -83,7 +83,8 @@ function bookHtml(B, id) {
   const who = (i) => { const p = B.P[i] || B.X[i]; if (!p) return { n: '', y: '' }; return { n: p.n, y: p.y, h: p.h, own: !!p.h, btn: !p.h && !!B.P[i], txt: !p.h && !B.P[i], ref: '#p-' + i }; };
   const p = id && B.P[id], c = p || { rel: [], p: [], r: [] }, col = (s) => STAMP[s] || [];
   const card = { ...c, sb: col(c.s)[0], sc: col(c.s)[1], hasr: c.r.length > 1, p: c.p.map((t) => ({ t })), rel: c.rel.map(([l, ids]) => ({ l, p: ids.map(who).filter((q) => q.n) })) };
-  ARTS.forEach((a) => { card['art_' + a] = (c.a || 'field') === a; });
+  ARTS.forEach((a) => { card['art_' + a] = !c.face && (c.a || 'field') === a; });
+  card.hasface = !!c.face;
   return fill(B.html, { line: !p, card: !!p, c: card,
     gens: B.L.map((g) => ({ ...g, a: who(g.a), b: who(g.b), hasb: !!g.b, hask: !!g.k.length, k: g.k.map(who), sb: col(g.s)[0], sc: col(g.s)[1] })),
     fams: B.F.map((f) => ({ h: f.h, t: f.t, c: f.c.map((r) => ({ p: r.map(who) })) })) });
